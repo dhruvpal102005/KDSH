@@ -1,0 +1,56 @@
+# Narrative Consistency Verification System Configuration
+
+# Data Paths
+data:
+  books_dir: "Books"
+  train_csv: "train.csv"
+  test_csv: "test.csv"
+  output_dir: "output"
+  cache_dir: "cache"
+
+# Chunking Strategy
+chunking:
+  chunk_size: 1500 # tokens
+  chunk_overlap: 200 # tokens
+  preserve_sentences: true
+  add_metadata: true
+
+# Embedding Configuration
+embedding:
+  model_name: "sentence-transformers/all-mpnet-base-v2"
+  dimension: 768
+  batch_size: 32
+  normalize: true
+
+# LLM Configuration (for claim decomposition)
+llm:
+  model_name: "meta-llama/Llama-3.2-3B-Instruct"
+  max_tokens: 512
+  temperature: 0.1
+  use_local: true # Use Ollama or local inference
+
+# Retrieval Configuration
+retrieval:
+  top_k: 10 # Retrieve top-k passages per claim
+  min_similarity: 0.3
+  rerank: true
+  temporal_weight: 0.3 # Weight for temporal proximity
+
+# Constraint Checking
+constraint_checker:
+  contradiction_threshold: 0.7 # Confidence threshold for contradiction
+  support_threshold: 0.6
+  temporal_recurrence_weight: 0.4
+
+# Global Consistency Scoring
+scoring:
+  strong_contradiction_threshold: 0.8
+  moderate_contradiction_threshold: 0.6
+  min_contradictions_for_reject: 1 # Minimum strong contradictions to label as 0
+  weak_contradiction_accumulation: 2 # Number of moderate contradictions = 1 strong
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "output/system.log"
+  verbose: true
